@@ -1,6 +1,6 @@
 pub const VRAM_SIZE: usize = 16 * 1024;
 
-pub struct r9918 {
+pub struct R9918 {
     vram: [u8; VRAM_SIZE],
     registers: [u8; 8],
     address: u16,
@@ -8,11 +8,11 @@ pub struct r9918 {
 }
 
 
-impl r9918 {
+impl R9918 {
 
-    pub fn new() -> r9918 {
+    pub fn new() -> R9918 {
 
-        r9918 {
+        R9918 {
             vram: [0; VRAM_SIZE],
             registers: [0; 8],
             address: 0,

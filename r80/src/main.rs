@@ -15,30 +15,20 @@ fn main() {
 
     let mut memory = Memory::new();
 
-    // Write values into memory
+    // A small 8080 machine-code program
 
-    memory.write(0x1000, 0x42);
-    memory.write(0x1001, 0x55);
-    memory.write(0x1002, 0xAA);
+    memory.write_byte(0x0100, 0x3E);
+    memory.write_byte(0x0101, 0x42);
 
-    // Read values from memory
+    memory.write_byte(0x0102, 0x06);
+    memory.write_byte(0x0103, 0x10);
 
-    println!("Memory Test");
+    memory.write_byte(0x0104, 0x80);
+    memory.write_byte(0x0105, 0x76);
 
-    println!(
-        "0x1000 = {:02X}",
-        memory.read(0x1000)
-    );
+    println!("Memory Dump:");
 
-    println!(
-        "0x1001 = {:02X}",
-        memory.read(0x1001)
-    );
-
-    println!(
-        "0x1002 = {:02X}",
-        memory.read(0x1002)
-    );
+    memory.dump(0x0100, 32);
 
     println!();
 

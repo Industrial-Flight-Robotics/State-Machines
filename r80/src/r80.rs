@@ -7,6 +7,8 @@ pub struct R80{
     pub h: u8,
     pub l: u8,
 
+    pub flag: u8,
+
     pub pc: u16,
     pub sp: u16,
 }
@@ -24,9 +26,20 @@ impl R80 {
             h: 0,
             l: 0,
 
+            flag: 0x02,
+
             pc: 0,
             sp: 0,
         }
+    }
+
+    pub fn getBC(){
+
+    }
+
+    pub fn setBC(){
+
+        
     }
 
     pub fn dump(&self) {

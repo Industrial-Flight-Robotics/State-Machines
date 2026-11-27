@@ -29,18 +29,14 @@ impl Memory {
 
         let high = self.read_byte(next_address) as u16;
 
-      
-        println!("Read word at address {}: {}", address, low);
-        println!("Read word at address {}: {}", next_address, high);
-        println!("Read word at address {}: {}", address, (high << 8) | low);
         (high << 8) | low
     }
 
     pub fn write_word(&mut self, address: u16, value: u16) {
 
         let low = (value & 0x00FF) as u8;
-
         let high = (value >> 8) as u8;
+
 
         self.write_byte(address, low);
 
@@ -65,5 +61,47 @@ impl Memory {
             print!("{:02X} ", value);
         }
         println!();
+    }
+}
+
+#[cfg(test)]
+mod tests {
+
+    use super::*;
+
+    #[test]
+    fn test_memory_read_write_byte() {
+
+        let mut memory = Memory::new();
+
+        memory.write_byte(0x1000, 0x42);
+
+        assert_eq!(memory.read_byte(0x1000), 0x42);
+    }
+
+    #[test]
+    fn test_memory_read_write_word() {
+
+        let mut memory = Memory::new();
+
+        memory.write_word(0x2000, 0x1234);
+
+        assert_eq!(memory.read_byte(0x2000), 0x34);
+
+        assert_eq!(memory.read_byte(0x2001), 0x12);
+
+        assert_eq!(memory.read_word(0x2000), 0x1234);
+    }
+
+    #[test]
+    fn test_address_wraparound() {
+
+        let mut memory = Memory::new();
+
+        memory.write_word(0xFFFF, 0x1234);
+
+        assert_eq!(memory.read_byte(0xFFFF), 0x34);
+
+        assert_eq!(memory.read_byte(0x0000), 0x12);
     }
 }

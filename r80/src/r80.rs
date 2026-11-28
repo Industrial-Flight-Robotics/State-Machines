@@ -33,13 +33,37 @@ impl R80 {
         }
     }
 
-    pub fn getBC(){
-
+    pub fn get_BC(&self) -> u16{
+        let high = self.b as u16;
+        let low = self.c as u16;
+        (high << 8) | low
     }
 
-    pub fn setBC(){
+    pub fn set_BC(&mut self, value: u16){
+        self.b = (value >> 8) as u8;
+        self.c = (value & 0x00FF) as u8;   
+    }
 
-        
+    pub fn getDE(&self) -> u16{
+        let high = self.d as u16;
+        let low = self.e as u16;
+        (high << 8) | low
+    }   
+
+    pub fn set_DE(&mut self, value: u16){
+        self.d = (value >> 8) as u8;
+        self.e = (value & 0x00FF) as u8;
+    }
+
+    pub fn get_HL(&self) -> u16{
+        let high = self.h as u16;
+        let low = self.l as u16;
+        (high << 8) | low
+    }
+
+    pub fn set_HL(&mut self, value: u16){
+        self.h = (value >> 8) as u8;
+        self.l = (value & 0x00FF) as u8;
     }
 
     pub fn dump(&self) {

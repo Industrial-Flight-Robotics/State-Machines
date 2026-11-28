@@ -8,29 +8,25 @@ use memory::Memory;
 
 fn main() {
 
-    println!("8080 / Z80 Emulator");
-    println!("-------------------");
-
-    let cpu = R80::new();
+    let mut cpu = R80::new();
 
     let mut memory = Memory::new();
 
-    // A small 8080 machine-code program
+    // LXI H,2000H
+    cpu.set_hl(0x2000);
 
-    memory.write_byte(0x0100, 0x3E);
-    memory.write_byte(0x0101, 0x42);
+    // MVI M,42H
+    memory.write(cpu.get_HL(), 0x42);
 
-    memory.write_byte(0x0102, 0x06);
-    memory.write_byte(0x0103, 0x10);
+    // MOV A,M
+    cpu.a = memory.read_word(cpu.get_HL());
 
-    memory.write_byte(0x0104, 0x80);
-    memory.write_byte(0x0105, 0x76);
+    println!("H  = {:02X}", cpu.h);
+    println!("L  = {:02X}", cpu.l);
+    println!("HL = {:04X}", cpu.get_HL());
 
-    println!("Memory Dump:");
+    println!("Memory[2000] = {:02X}",
+        memory.read_byte(0x2000));
 
-    memory.dump(0x0100, 32);
-
-    println!();
-
-    cpu.dump();
+    println!("A = {:02X}", cpu.a);
 }
